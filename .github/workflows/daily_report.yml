@@ -2,8 +2,8 @@ name: Daily CEX Flow Report
 
 on:
   schedule:
-    - cron: "0 1 * * *"  # 每天 UTC 01:00 = 台灣時間 09:00
-  workflow_dispatch:       # 可在網頁手動按按鈕立刻測試
+    - cron: "0 0 * * *"  # 每天 UTC 00:00 = 台灣時間 08:00
+  workflow_dispatch:       # 可隨時手動按按鈕測試
 
 jobs:
   send-report:
@@ -18,7 +18,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests beautifulsoup4
 
       - name: Run report script
         env:
