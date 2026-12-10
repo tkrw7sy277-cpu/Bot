@@ -1,0 +1,26 @@
+name: Daily CEX Flow Report
+
+on:
+  schedule:
+    - cron: "0 1 * * *"  # 每天 UTC 01:00 = 台灣時間 09:00
+  workflow_dispatch:       # 可在網頁手動按按鈕立刻測試
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run report script
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python report.py
